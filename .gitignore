@@ -1,0 +1,12 @@
+# C++ build artefacts and local ledger data
+pesasync-core/build/
+pesasync-core/data/*.wal
+
+# Java build artefacts and local database
+pesasync-server/target/
+pesasync-server/*.db
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
