@@ -1,6 +1,7 @@
 #include "pesasync/sync_client.hpp"
 
 #include <chrono>
+#include <cstdlib>
 #include <ctime>
 #include <iomanip>
 #include <sstream>
@@ -42,6 +43,10 @@ SyncResponse sync_to_server(const std::vector<Transaction>& transactions, const 
 
     httplib::Client client(server_url);
     client.set_connection_timeout(5, 0);
+    const char* username = std::getenv("PESASYNC_USERNAME");
+    const char* password = std::getenv("PESASYNC_PASSWORD");
+    client.set_basic_auth(username == nullptr ? "admin" : username,
+                          password == nullptr ? "pesasync-local-only" : password);
     const auto response = client.Post("/api/v1/sync", batch.dump(), "application/json");
     if (!response) return {false, "Could not reach " + server_url};
     if (response->status < 200 || response->status >= 300) {
