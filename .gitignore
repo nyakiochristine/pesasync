@@ -1,6 +1,8 @@
 # C++ build artefacts and local ledger data
+build/
 pesasync-core/build/
 pesasync-core/data/*.wal
+pesasync-core/data/sync_state
 
 # Java build artefacts and local database
 pesasync-server/target/
