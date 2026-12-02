@@ -29,6 +29,8 @@ add_executable(pesasync-core
     src/ledger.cpp
     src/wal.cpp
     src/sync_client.cpp
+    src/sync_checkpoint.cpp
+    src/sync_worker.cpp
 )
 
 target_include_directories(pesasync-core PRIVATE include)
@@ -43,6 +45,7 @@ add_executable(pesasync-core-tests
     tests/ledger_tests.cpp
     src/ledger.cpp
     src/wal.cpp
+    src/sync_checkpoint.cpp
 )
 target_include_directories(pesasync-core-tests PRIVATE include)
 target_link_libraries(pesasync-core-tests PRIVATE Threads::Threads)
