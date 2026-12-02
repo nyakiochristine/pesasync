@@ -37,3 +37,16 @@ target_link_libraries(pesasync-core PRIVATE Threads::Threads httplib::httplib nl
 target_compile_options(pesasync-core PRIVATE
     $<$<CXX_COMPILER_ID:AppleClang,Clang,GNU>:-Wall -Wextra -Wpedantic>
 )
+
+enable_testing()
+add_executable(pesasync-core-tests
+    tests/ledger_tests.cpp
+    src/ledger.cpp
+    src/wal.cpp
+)
+target_include_directories(pesasync-core-tests PRIVATE include)
+target_link_libraries(pesasync-core-tests PRIVATE Threads::Threads)
+target_compile_options(pesasync-core-tests PRIVATE
+    $<$<CXX_COMPILER_ID:AppleClang,Clang,GNU>:-Wall -Wextra -Wpedantic>
+)
+add_test(NAME pesasync-core-tests COMMAND pesasync-core-tests)
