@@ -203,6 +203,24 @@ docker compose up --build -d
 
 The Compose service uses `restart: unless-stopped`, so it starts again after Docker restarts. SQLite storage is currently inside the container; a persistent volume and scheduled backups are the next deployment improvements.
 
+## Local SQLite backups without Docker
+
+Create a safe timestamped backup of the local Java database:
+
+```bash
+./scripts/backup-sqlite.sh
+```
+
+Backups are stored in `backups/` and ignored by Git. The script uses SQLite's `.backup` command, so it can run while the Java service is running.
+
+To run it daily on macOS, copy `scripts/com.pesasync.backup.plist.template` to `~/Library/LaunchAgents/com.pesasync.backup.plist`, replace every `PROJECT_DIRECTORY` with the absolute path to this repository, then load it:
+
+```bash
+launchctl load ~/Library/LaunchAgents/com.pesasync.backup.plist
+```
+
+The template runs at 2:00 AM and writes logs to `backups/`.
+
 ## Current limitations
 
 - This is a simulator, not an integration with a real mobile-money provider.

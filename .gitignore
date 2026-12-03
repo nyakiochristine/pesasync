@@ -3,16 +3,27 @@ build/
 pesasync-core/build/
 pesasync-core/data/*.wal
 pesasync-core/data/sync_state
+/data/*.wal
 
 # Java build artefacts and local database
 pesasync-server/target/
 pesasync-server/*.db
 pesasync-server/.env
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Local SQLite backup files and scheduled-backup logs
+backups/
+
+# Local logs and temporary files
+*.log
+*.tmp
 
 # Editor and operating-system files
 .DS_Store
 .idea/
 .vscode/
-
-.env.example
 
