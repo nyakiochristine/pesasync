@@ -1,0 +1,10 @@
+services:
+  pesasync-server:
+    build: .
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    environment:
+      PESASYNC_USERNAME: ${PESASYNC_USERNAME:?Set PESASYNC_USERNAME in .env}
+      PESASYNC_PASSWORD: ${PESASYNC_PASSWORD:?Set PESASYNC_PASSWORD in .env}
+      PESASYNC_DB_URL: jdbc:sqlite:/app/data/pesasync.db
